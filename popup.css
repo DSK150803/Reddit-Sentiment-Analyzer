@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body { width: 290px; margin: 0; color: #1c1c1c; background: #fff; font: 13px/1.45 Arial, sans-serif; }
+main { padding: 18px; }
+h1 { margin: 0 0 16px; font-size: 16px; line-height: 1.25; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 700; }
+.toggle-row input { width: 18px; height: 18px; margin: 0; accent-color: #ff4500; cursor: pointer; }
+.mode-options { display: flex; gap: 16px; margin: 15px 0 0; padding: 9px 0 0; border: 0; border-top: 1px solid #e3e6e8; }
+.mode-options legend { padding: 0; font-weight: 700; }
+.mode-options label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
+.jev-settings { margin-top: 10px; }
+.jev-settings[hidden] { display: none; }
+.jev-settings > label { display: block; margin-bottom: 4px; font-weight: 700; }
+.jev-settings > input { width: 100%; padding: 7px; border: 1px solid #bfc5cb; border-radius: 4px; }
+.jev-settings > button { margin-top: 7px; padding: 6px 10px; border: 0; border-radius: 4px; background: #ff4500; color: white; cursor: pointer; }
+#token-status { margin: 6px 0 0; font-size: 11px; }
+.hint { margin: 13px 0; color: #58606a; }
+.legend { margin: 0; padding: 12px 0; border-top: 1px solid #e3e6e8; border-bottom: 1px solid #e3e6e8; list-style: none; }
+.legend li { display: flex; align-items: center; gap: 5px; margin: 6px 0; }
+.dot { flex: 0 0 auto; width: 9px; height: 9px; margin-right: 4px; border-radius: 50%; }
+.positive { background: #198754; }
+.negative { background: #c9363e; }
+.neutral { background: #777f88; }
+.privacy { margin: 12px 0 0; color: #58606a; font-size: 11px; }

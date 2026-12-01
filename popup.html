@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reddit Sentiment Analyzer</title>
+    <link rel="stylesheet" href="popup.css">
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Reddit Sentiment Analyzer</h1>
+      <label class="toggle-row" for="enabled">
+        <span>Analyze Reddit posts</span>
+        <input id="enabled" type="checkbox" checked>
+      </label>
+      <fieldset class="mode-options">
+        <legend>Analysis mode</legend>
+        <label><input type="radio" name="analysis-mode" value="local" checked> Local</label>
+        <label><input type="radio" name="analysis-mode" value="jev"> Jev AI</label>
+      </fieldset>
+      <div class="jev-settings" id="jev-settings" hidden>
+        <label for="local-token">Local backend access token</label>
+        <input id="local-token" type="password" autocomplete="off" placeholder="Paste token printed by server">
+        <button id="save-token" type="button">Save token</button>
+        <p id="token-status" role="status"></p>
+        <p class="privacy">Jev AI sends selected Reddit post and comment text to TypeSafe through the local backend.</p>
+      </div>
+      <p class="hint">Open a thread to see separate sentiment for the original post and its loaded comments.</p>
+      <ul class="legend">
+        <li><span class="dot positive"></span><strong>Positive</strong> — favorable or upbeat</li>
+        <li><span class="dot negative"></span><strong>Negative</strong> — critical or unhappy</li>
+        <li><span class="dot neutral"></span><strong>Neutral</strong> — mixed or unclear</li>
+      </ul>
+      <p class="privacy">Local mode runs entirely in your browser. Jev AI mode shows pending or error until Jev returns a result; it does not use local scoring.</p>
+    </main>
+  </body>
+</html>

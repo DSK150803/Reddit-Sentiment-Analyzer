@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Reddit Sentiment Analyzer",
+  "version": "1.0.0",
+  "description": "Shows local or Jev AI sentiment labels beside Reddit posts and discussions.",
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Reddit Sentiment Analyzer",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.reddit.com/*", "https://reddit.com/*", "https://old.reddit.com/*", "https://new.reddit.com/*"],
+      "js": ["sentiment.js", "jev-queue.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
