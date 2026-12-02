@@ -16,7 +16,7 @@ A dependency-free Chrome Manifest V3 extension that adds sentiment labels to Red
 - `tests/jev-queue.test.js`: feed queue coverage, including posts beyond the first ten and retries.
 - `tests/thread.test.js`: separate thread labels, placement, and comment updates.
 
-Local mode needs no package manager, dependencies, API key, build, or server. Jev AI mode needs Node.js 20 or newer, a TypeSafe API key, an internet connection, and the local server below. No npm packages are required.
+Local mode needs no package manager, dependencies, API key, build, or server. Jev AI mode needs Node.js 20.6.0 or newer, a TypeSafe API key, an internet connection, and the local server below. No npm packages are required.
 
 ## Running the extension
 
@@ -26,7 +26,7 @@ Local mode needs no package manager, dependencies, API key, build, or server. Je
 2. Click **Load unpacked** and select this project folder (the folder containing `manifest.json`).
 3. Reload any Reddit tabs already open. After editing extension files, click **Reload** for the extension on `chrome://extensions`, then reload Reddit.
 
-**Jev AI mode (optional)** needs Node.js 20 or newer, an internet connection, and your own TypeSafe API key. To run it on Windows:
+**Jev AI mode (optional)** needs Node.js 20.6.0 or newer, an internet connection, and your own TypeSafe API key. To run it on Windows:
 
 1. Copy `.env.example` to `.env` in the project folder. Replace `replace_with_your_own_key` inside the double quotes with your TypeSafe API key. The `.env` file is excluded by `.gitignore`; never commit a real key.
 2. Open PowerShell in the project folder and run:
@@ -52,7 +52,11 @@ node --test .\tests\sentiment.test.js .\tests\backend.test.js .\tests\jev-queue.
 
 ## Jev AI request handling
 
-Jev mode sends up to 500 title characters, 3,000 body characters, and 20 visible comments of 300 characters each per thread. The backend makes separate TypeSafe requests: one receives only the post title and body, and the other receives only comments. A thread with comments therefore uses two provider requests; feed posts and threads without loaded comments use one. Loaded feed posts enter a queue that runs at most two extension jobs at once and starts jobs at least 500 ms apart. Failed requests retry with increasing delays; an invalid local token pauses the queue until the token is saved again, and a daily-limit response pauses it until the next UTC day. The server reuses unchanged results for 10 minutes, including the post result when comments change, and enforces 300 provider requests or 500,000 submitted characters per UTC day, whichever comes first. It records usage in the ignored `.local-usage.json` file, so restarting the server does not reset that daily limit. TypeSafe bills by input tokens; the character limit is a request bound, not an exact money cap. You can also limit purchased credits in your TypeSafe account and leave automatic top-ups off. This local limit does not change TypeSafe's own quota.
+- **Text sent:** Up to 500 title characters, 3,000 body characters, and 20 visible comments of 300 characters each per thread.
+- **Provider requests:** The backend sends the post title and body separately from the comments. A thread with comments uses two TypeSafe requests; feed posts and threads without loaded comments use one.
+- **Queue and retries:** Loaded feed posts enter a queue with at most two extension jobs running at once and at least 500 ms between job starts. Failed requests retry with increasing delays. An invalid local token pauses the queue until a token is saved again; a daily-limit response pauses it until the next UTC day.
+- **Cache and daily limit:** The server reuses unchanged results for 10 minutes, including the post result when comments change. It allows up to 300 provider requests or 500,000 submitted characters per UTC day, whichever comes first. Usage is recorded in the ignored `.local-usage.json` file, so restarting the server does not reset the limit.
+- **Cost:** TypeSafe bills by input tokens. The character limit bounds requests, but it is not an exact money cap and does not change TypeSafe's own quota. You can limit purchased credits in your TypeSafe account and leave automatic top-ups off.
 
 ## Test on Reddit
 
