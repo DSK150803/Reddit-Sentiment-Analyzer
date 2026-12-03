@@ -42,6 +42,17 @@ Switch back to **Local** in the popup at any time. If the server stops or TypeSa
 
 The TypeSafe API key is read by the local server from `.env` and is never stored in Chrome. The local access token is stored in Chrome's local extension storage and is limited to trusted extension contexts. Stop the server with Ctrl+C. Do not expose port 8765 through a firewall rule, tunnel, or reverse proxy.
 
+## Git commit email
+
+If you make changes in your own copy, set your Git identity before committing. Use your GitHub no-reply address if you want to keep your personal email out of public commit history:
+
+```powershell
+git config user.name "YOUR_GITHUB_USERNAME"
+git config user.email "YOUR_GITHUB_NOREPLY_EMAIL"
+```
+
+These values are examples to replace with your own GitHub details. Git stores the chosen name and email in each new commit.
+
 ## Tests
 
 From PowerShell in the project folder:
